@@ -1,0 +1,230 @@
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+background:#ffffff;
+font-family:'Segoe UI', Arial, sans-serif;
+}
+
+/* NEW: overall page layout — text on left, image shifted toward right of center */
+.page{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:60px;
+width:100%;
+max-width:1300px;
+padding:40px 20px;
+}
+
+/* NEW: left text panel */
+.infoPanel{
+max-width:380px;
+opacity:0;
+transform:translateX(-40px);
+animation:fadeSlideRight 0.9s ease forwards;
+animation-delay:0.2s;
+}
+
+.infoPanel h1{
+font-size:32px;
+color:#1a1a1a;
+margin-bottom:8px;
+letter-spacing:0.5px;
+}
+
+.infoPanel .subtitle{
+font-size:16px;
+color:#b8860b;
+font-weight:600;
+margin-bottom:20px;
+text-transform:uppercase;
+letter-spacing:1px;
+}
+
+.infoPanel .desc{
+font-size:15px;
+line-height:1.7;
+color:#444;
+margin-bottom:20px;
+}
+
+.infoPanel .features{
+list-style:none;
+padding:0;
+}
+
+.infoPanel .features li{
+font-size:14px;
+color:#333;
+padding:8px 0 8px 28px;
+position:relative;
+border-bottom:1px solid #eee;
+}
+
+.infoPanel .features li::before{
+content:"✓";
+position:absolute;
+left:0;
+color:gold;
+background:#1a1a1a;
+width:20px;
+height:20px;
+border-radius:50%;
+text-align:center;
+line-height:20px;
+font-size:12px;
+}
+
+@keyframes fadeSlideRight{
+from{opacity:0; transform:translateX(-40px);}
+to{opacity:1; transform:translateX(0);}
+}
+
+/* CONTAINER — shifted slightly right of center, with entrance animation */
+.container{
+position:relative;
+width:650px;
+flex-shrink:0;
+opacity:0;
+transform:translateY(20px) scale(0.97);
+animation:fadeSlideUp 0.9s ease forwards;
+animation-delay:0.35s;
+margin-left:20px; /* nudges image a little right of true center */
+}
+
+@keyframes fadeSlideUp{
+from{opacity:0; transform:translateY(20px) scale(0.97);}
+to{opacity:1; transform:translateY(0) scale(1);}
+}
+
+#mainImage{
+width:100%;
+border-radius:20px;
+box-shadow:0 10px 35px rgba(0,0,0,0.15);
+transition:box-shadow .3s ease;
+}
+
+.container:hover #mainImage{
+box-shadow:0 15px 45px rgba(0,0,0,0.22);
+}
+
+/* HOTSPOTS — untouched logic, smoother transition */
+.spot{
+position:absolute;
+cursor:pointer;
+transition:.25s ease;
+border-radius:6px;
+}
+
+.spot:hover{
+border:2px solid gold;
+box-shadow:0 0 25px gold,0 0 50px orange;
+transform:scale(1.1);
+}
+
+/* ZOOM — kept functionally identical, only animation smoothed */
+.zoomBox{
+position:absolute;
+right:-320px;
+top:50%;
+transform:translateY(-50%);
+width:280px;
+background:#fff;
+border-radius:15px;
+padding:10px;
+opacity:0;
+box-shadow:0 8px 25px rgba(0,0,0,0.18);
+transition:opacity .3s ease, transform .3s ease;
+}
+.zoomBox.active{opacity:1;}
+
+#zoomView{
+height:220px;
+background-repeat:no-repeat;
+border-radius:10px;
+}
+
+/* POSITIONS — UNCHANGED FROM ORIGINAL */
+
+/* HEAD */
+.cap{top:6%;left:42%;width:15%;height:8%;}
+.plume{top:0%;left:48%;width:7%;height:8%;}
+.capbadge{top:10%;left:45%;width:8%;height:6%;}
+
+/* NECK */
+.collar{top:13%;left:44%;width:12%;height:6%;}
+
+/* CHEST */
+.nameplate{top:29%;left:41%;width:16%;height:5%;}
+.badge{top:25%;left:43%;width:9%;height:7%;}
+.medal{top:33%;left:48%;width:6%;height:6%;}
+.button1{top:27%;left:47%;width:3%;height:4%;}
+.button2{top:32%;left:47%;width:3%;height:4%;}
+
+/* SHOULDER */
+.epL{top:17%;left:38%;width:14%;height:7%;}
+.epR{top:18%;left:57%;width:12%;height:6%;}
+.rank{top:16%;left:60%;width:10%;height:4%;}
+.patch{top:24%;left:62%;width:10%;height:8%;}
+.lanyard{top:22%;left:60%;width:10%;height:28%;}
+
+/* WAIST */
+.belt{top:43%;left:39%;width:22%;height:8%;}
+.buckle{top:44%;left:47%;width:8%;height:6%;}
+.pouch{top:43%;left:58%;width:10%;height:13%;}
+.sash{top:35%;left:54%;width:13%;height:25%;}
+
+/* BODY */
+.shirt{top:16%;left:32%;width:36%;height:32%;}
+.trouser{top:52%;left:40%;width:22%;height:30%;}
+
+/* FOOT */
+.shoes{top:88%;left:40%;width:22%;height:10%;}
+
+/* Chest badge refined */
+.chestBadge{
+top:24%;
+left:52%;
+width:10%;
+height:8%;
+}
+
+/* Socks */
+.socks{
+top:85%;
+left:45%;
+width:15%;
+height:10%;
+}
+
+/* Shoulder Cord */
+.shoulderCord{
+top:20%;
+left:58%;
+width:10%;
+height:22%;
+}
+
+/* RESPONSIVE: stack text above image on smaller screens */
+@media (max-width: 1000px){
+.page{
+    flex-direction:column;
+    gap:30px;
+}
+.infoPanel{
+    max-width:650px;
+    text-align:center;
+    transform:translateY(-20px);
+}
+@keyframes fadeSlideRight{
+    from{opacity:0; transform:translateY(-20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+.container{
+    margin-left:0;
+}
+}

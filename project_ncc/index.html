@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCC Full Body Interaction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- NEW: LEFT TEXT PANEL (does not affect any existing function) -->
+    <div class="infoPanel">
+        <h1>NCC Uniform Explorer</h1>
+        <p class="subtitle">Interactive Full Body Guide</p>
+        <p class="desc">
+            Hover over any part of the cadet's uniform — cap, badges, belt,
+            lanyard, shoes and more — to instantly zoom in and view that item
+            up close. Click on any highlighted spot to go directly to the
+            product page and shop the exact item shown.
+        </p>
+        <ul class="features">
+            <li>Hover to zoom into uniform details</li>
+            <li>Click any spot to view the product</li>
+            <li>Covers head to toe NCC accessories</li>
+        </ul>
+    </div>
+
+    <div class="container">
+
+        <img src="ncc-cadet.jpg.jpeg" id="mainImage">
+
+        <!-- HEAD -->
+        <div class="spot cap" data-key="cap" data-name="Beret Cap"></div>
+
+        <div class="spot plume" data-key="plume" data-name="Red Plume"></div>
+
+
+        <div class="spot capbadge" data-key="capbadge" data-name="Cap Badge"></div>
+
+        <!-- NECK -->
+        <div class="spot collar" data-key="collar" data-name="Neck Collar"></div>
+
+        <!-- CHEST DETAILS -->
+        <div class="spot nameplate" data-key="nameplate" data-name="Name Plate"></div>
+        <div class="spot badge" data-key="badge" data-name="NCC Badge"></div>
+        <div class="spot medal" data-key="medal" data-name="Medal"></div>
+
+        <div class="spot lanyard" data-key="lanyard" data-name="Lanyard"></div>
+
+        <!-- WAIST -->
+        <div class="spot belt" data-key="belt" data-name="Belt"></div>
+        <div class="spot buckle" data-key="buckle" data-name="Buckle"></div>
+        <div class="spot pouch" data-key="pouch" data-name="Pouch"></div>
+        <div class="spot sash" data-key="sash" data-name="Sash"></div>
+
+        <!-- BODY -->
+        <div class="spot shirt" data-key="shirt" data-name="Shirt"></div>
+        <div class="spot trouser" data-key="trouser" data-name="Trouser"></div>
+
+        <!-- FOOT -->
+        <div class="spot shoes" data-key="shoes" data-name="Shoes"></div>
+        <!-- EXTRA ITEMS -->
+
+    <!-- SOCKS -->
+    <div class="spot socks" data-key="socks" data-name="Socks"></div>
+
+    <!-- SHOULDER CORD (extra refined) -->
+    <div class="spot shoulderCord" data-key="shoulderCord" data-name="Shoulder Cord / Whistle Cord"></div>
+
+    <!-- FULL NCC CHEST BADGE (better targeting) -->
+    <div class="spot chestBadge" data-key="chestBadge" data-name="NCC Chest Badge"></div>
+    <!-- NAME PLATE (PRECISE) -->
+    <div class="spot nameplate" data-key="nameplate" data-name="Name Plate"></div>
+
+    <!-- LEFT EPAULETTE (NEAR NAMEPLATE SIDE) -->
+    <div class="spot epL" data-key="epL" data-name="Shoulder Epaulette"></div>
+
+    <!-- LANYARD (FULL PATH TRACK) -->
+    <div class="spot lanyard" data-key="lanyard" data-name="Lanyard"></div>
+
+        <!-- ZOOM PANEL -->
+        <div class="zoomBox">
+            <h2 id="title"></h2>
+            <div id="zoomView"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
